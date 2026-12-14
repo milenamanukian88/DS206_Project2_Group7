@@ -47,7 +47,7 @@ With Docker running, make sure Python 3 and Microsoft ODBC Driver 18 for SQL Ser
 From the repository root, run:
 
 ```bash
-python3 -m pip install openpyxl pyodbc "pydantic>=2,<3" pytest
+python3 -m pip install -r requirements.txt
 python3 pipeline_dimensional_data/load_staging.py
 ```
 
