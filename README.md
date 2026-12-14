@@ -40,6 +40,37 @@ docker compose -f docker/docker-compose.yml logs init-db
 
 On a fresh setup, look for `ORDER_DDS setup complete.` in the initialization log. To inspect the tables in DBeaver, connect to `localhost` using the host port in `docker/docker-compose.yml`, database `ORDER_DDS`, username `sa`, and the password entered above.
 
+## Load the workbook into staging
+
+With Docker running, make sure Python 3 and Microsoft ODBC Driver 18 for SQL Server are installed. Put `raw_data_source.xlsx` in `~/Downloads`. The loader connects to `ORDER_DDS` at `localhost:1433`.
+
+From the repository root, run:
+
+```bash
+python3 -m pip install openpyxl pyodbc "pydantic>=2,<3" pytest
+python3 pipeline_dimensional_data/load_staging.py
+```
+
+The workbook has ten sheets and 3,259 data rows. The loader inserts the rows into the staging tables in one transaction. When rerun with the same workbook, it skips tables whose row counts already match their sheets.
+
+## Validate staging data
+
+`pipeline_dimensional_data/validators.py` defines strict Pydantic models for all ten staging tables. The models check required source keys, date ranges and order, positive prices and quantities, and discounts between 0 and 1.
+
+Run the validation unit tests:
+
+```bash
+python3 -m pytest tests/test_validators.py -q
+```
+
+With Docker running and `MSSQL_SA_PASSWORD` exported in the same terminal, run the staging integration test:
+
+```bash
+python3 -m pytest tests/test_integration.py -q
+```
+
+All 16 validation unit tests passed. The Docker integration test also passed after reading and validating all 3,259 staging rows.
+
 ## Next steps
 
-Load the workbook into staging, add Pydantic validation, implement the dimension and fact loading scripts, and connect them through the Python CLI with audit logging. Add the pytest suite and document pipeline and test execution before the final submission.
+Implement the dimension and fact loading scripts, connect staging validation and audit logging to the Python CLI, and test the full pipeline against Docker.
