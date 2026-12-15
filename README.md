@@ -109,7 +109,7 @@ python3 -m pytest -q
 
 The suite covers utilities, Pydantic rules, SCD history, task rollback, flow dependencies, fact loading and error routing, and audit entries. Database tests require SQL Server. The pipeline audit integration test creates a successful audit run; fact loading remains idempotent.
 
-On the Group 7 local setup, the complete suite passed **41 tests**. The pipeline loaded **2,155 fact rows** and **0 fact-error rows** for the supplied workbook; a second identical run reported zero inserted, updated, deleted, or quarantined rows.
+On the Group 7 local setup, the complete suite passed **43 tests**. The pipeline loaded **2,155 fact rows** and **0 fact-error rows** for the supplied workbook; a second identical run reported zero inserted, updated, deleted, or quarantined rows.
 
 ## Optional dashboard
 
