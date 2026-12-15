@@ -50,7 +50,7 @@ def connect_to_database():
     return pyodbc.connect(connection_string)
 
 
-def execute_sql_file(cursor, filename, table):
+def execute_sql_file(cursor, filename, table, **params):
     if not filename or not table:
         raise ValueError("SQL filename and target table are required.")
 
@@ -61,5 +61,6 @@ def execute_sql_file(cursor, filename, table):
         db=config["database"],
         schema="dbo",
         table=table,
+        **params, 
     )
     cursor.execute(sql)
