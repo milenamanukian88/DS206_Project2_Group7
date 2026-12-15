@@ -1,0 +1,58 @@
+2026-12-16 01:43:31,717 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 Pipeline started
+2026-12-16 01:43:32,225 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 Staging loaded: 3259 rows
+2026-12-16 01:43:32,283 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 Validated 3259 staging rows
+2026-12-16 01:43:32,313 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_categories.sql completed: 0 inserted, 0 updated
+2026-12-16 01:43:32,349 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_employees.sql completed: 0 inserted, 0 updated
+2026-12-16 01:43:32,378 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_shippers.sql completed: 0 inserted, 0 updated
+2026-12-16 01:43:32,399 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_suppliers.sql completed: 0 inserted, 0 updated
+2026-12-16 01:43:32,562 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_customers.sql completed: 91 inserted, 0 updated
+2026-12-16 01:43:32,603 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_products.sql completed: 77 inserted, 0 updated
+2026-12-16 01:43:32,631 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_region.sql completed: 4 inserted, 0 updated
+2026-12-16 01:43:32,657 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_dim_territories.sql completed: 53 inserted, 0 updated
+2026-12-16 01:43:32,984 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_fact.sql completed: 2155 inserted, 0 updated
+2026-12-16 01:43:33,031 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 update_fact_error.sql completed: 0 inserted, 0 updated
+2026-12-16 01:43:33,094 INFO execution_id=d26e51f2-2716-46e0-8968-362969e8a512 Pipeline completed
+2026-12-16 01:45:36,204 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 Pipeline started
+2026-12-16 01:45:36,614 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 Staging loaded: 3259 rows
+2026-12-16 01:45:36,671 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 Validated 3259 staging rows
+2026-12-16 01:45:36,683 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_categories.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,703 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_employees.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,713 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_shippers.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,727 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_suppliers.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,781 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_customers.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,798 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_products.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,808 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_region.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:36,865 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_dim_territories.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:37,051 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_fact.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:37,066 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 update_fact_error.sql completed: 0 inserted, 0 updated
+2026-12-16 01:45:37,071 INFO execution_id=8ffa4b76-2eca-49de-a863-d94815563b71 Pipeline completed
+2026-12-16 01:53:28,125 INFO execution_id=a090f934-bf58-4f70-af6e-571b396e0caf Pipeline started
+2026-12-16 01:53:28,126 ERROR execution_id=a090f934-bf58-4f70-af6e-571b396e0caf Pipeline failed
+Traceback (most recent call last):
+  File "/Users/aram/Documents/DS206_Project2_Group7/pipeline_dimensional_data/flow.py", line 59, in exec
+    raise RuntimeError(result["error"])
+RuntimeError: Invalid staging data
+2026-12-16 01:53:28,127 INFO execution_id=034032f4-0a5a-4eb5-b47c-19f4e38733a8 Pipeline started
+2026-12-16 01:53:28,128 INFO execution_id=034032f4-0a5a-4eb5-b47c-19f4e38733a8 Pipeline completed
+2026-12-16 02:00:31,000 INFO execution_id=1b895b64-ce5c-46e0-8e11-f78f599018cc Pipeline started
+2026-12-16 02:00:31,000 ERROR execution_id=1b895b64-ce5c-46e0-8e11-f78f599018cc Pipeline failed
+Traceback (most recent call last):
+  File "/Users/aram/Documents/DS206_Project2_Group7/pipeline_dimensional_data/flow.py", line 59, in exec
+    raise RuntimeError(result["error"])
+RuntimeError: Invalid staging data
+2026-12-16 02:00:31,002 INFO execution_id=a79f9efd-6a08-4384-9887-b78812f36f66 Pipeline started
+2026-12-16 02:00:31,002 INFO execution_id=a79f9efd-6a08-4384-9887-b78812f36f66 Pipeline completed
+2026-12-16 02:00:33,747 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f Pipeline started
+2026-12-16 02:00:34,184 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f Staging loaded: 3259 rows
+2026-12-16 02:00:34,223 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f Validated 3259 staging rows
+2026-12-16 02:00:34,231 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_categories.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,240 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_employees.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,247 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_shippers.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,254 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_suppliers.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,269 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_customers.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,283 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_products.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,295 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_region.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,306 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_dim_territories.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,479 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_fact.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,497 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f update_fact_error.sql completed: 0 inserted, 0 updated
+2026-12-16 02:00:34,502 INFO execution_id=83c6564f-40f7-4db7-a86e-c40e3bf2f85f Pipeline completed

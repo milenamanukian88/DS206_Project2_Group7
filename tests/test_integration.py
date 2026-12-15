@@ -62,6 +62,10 @@ DIMENSIONS = [
 ALL_ORDERS = {"start_date": "1996-01-01", "end_date": "1998-12-31"}
 TODAY = "SnapshotDate = CAST(SYSDATETIME() AS DATE)"
 
+@pytest.fixture
+def clean_fact_tables(cursor):
+    cursor.execute(f"DELETE FROM dbo.fact_error WHERE {TODAY}")
+    cursor.execute(f"DELETE FROM dbo.FactOrders WHERE {TODAY}")
 
 def load_facts(cursor, **window):
     for filename, table in DIMENSIONS:
@@ -73,7 +77,7 @@ def load_facts(cursor, **window):
 def scalar(cursor, sql):
     return cursor.execute(sql).fetchone()[0]
 
-
+@pytest.mark.usefixtures("clean_fact_tables")
 def test_every_order_line_is_loaded_into_the_fact(cursor):
     load_facts(cursor, **ALL_ORDERS)
 
@@ -82,7 +86,7 @@ def test_every_order_line_is_loaded_into_the_fact(cursor):
     ) == scalar(cursor, "SELECT COUNT(*) FROM dbo.Staging_Raw_OrderDetails")
     assert scalar(cursor, f"SELECT COUNT(*) FROM dbo.fact_error WHERE {TODAY}") == 0
 
-
+@pytest.mark.usefixtures("clean_fact_tables")
 def test_fact_rerun_does_not_duplicate_rows(cursor):
     load_facts(cursor, **ALL_ORDERS)
     first = scalar(cursor, f"SELECT COUNT(*) FROM dbo.FactOrders WHERE {TODAY}")
@@ -90,7 +94,7 @@ def test_fact_rerun_does_not_duplicate_rows(cursor):
     load_facts(cursor, **ALL_ORDERS)
     assert scalar(cursor, f"SELECT COUNT(*) FROM dbo.FactOrders WHERE {TODAY}") == first
 
-
+@pytest.mark.usefixtures("clean_fact_tables")
 def test_fact_only_loads_orders_inside_the_date_window(cursor):
     load_facts(cursor, start_date="1997-01-01", end_date="1997-12-31")
 
@@ -108,7 +112,7 @@ def test_fact_only_loads_orders_inside_the_date_window(cursor):
         f"SELECT COUNT(*) FROM dbo.FactOrders WHERE {TODAY} AND YEAR(OrderDate) <> 1997",
     ) == 0
 
-
+@pytest.mark.usefixtures("clean_fact_tables")
 def test_unknown_product_goes_to_fact_error_and_not_to_the_fact(cursor):
     cursor.execute(
         "INSERT INTO dbo.Staging_Raw_OrderDetails "
@@ -130,3 +134,30 @@ def test_unknown_product_goes_to_fact_error_and_not_to_the_fact(cursor):
 
     load_facts(cursor, **ALL_ORDERS)
     assert scalar(cursor, f"SELECT COUNT(*) FROM dbo.fact_error WHERE {TODAY}") == 1
+
+
+def test_pipeline_records_a_successful_run():
+    if not os.environ.get("MSSQL_SA_PASSWORD"):
+        pytest.skip("Set MSSQL_SA_PASSWORD to run the SQL Server test.")
+
+    from pipeline_dimensional_data.flow import DimensionalDataFlow
+
+    result = DimensionalDataFlow().exec("1996-01-01", "1998-12-31")
+    assert result["success"], result.get("error")
+
+    with closing(utils.connect_to_database()) as connection:
+        cursor = connection.cursor()
+
+        status = cursor.execute(
+            "SELECT status FROM audit.pipeline_runs WHERE execution_id = ?",
+            result["execution_id"],
+        ).fetchone()[0]
+
+        successful_tasks = cursor.execute(
+            "SELECT COUNT(*) FROM audit.task_logs "
+            "WHERE execution_id = ? AND status = 'SUCCESS'",
+            result["execution_id"],
+        ).fetchone()[0]
+
+    assert status == "SUCCESS"
+    assert successful_tasks == 12
