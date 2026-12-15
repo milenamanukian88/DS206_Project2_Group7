@@ -146,3 +146,88 @@ def test_territories_scd4_moves_old_version_to_history(cursor):
         cursor,
         "SELECT COUNT(*) FROM dbo.DimTerritoriesHistory WHERE TerritoryID_NK = '01581'",
     ) == history_before + 1
+
+
+def test_shippers_scd1_overwrites_and_tracks_delete(cursor):
+    run(cursor, "update_dim_shippers.sql", "DimShippers")
+    before = cursor.execute(
+        "SELECT ShipperID_SK_durable, CompanyName "
+        "FROM dbo.DimShippers WHERE ShipperID_NK = 1"
+    ).fetchone()
+    count_before = scalar(
+        cursor, "SELECT COUNT(*) FROM dbo.DimShippers WHERE ShipperID_NK = 1"
+    )
+
+    cursor.execute(
+        "INSERT INTO dbo.Staging_Raw_Shippers "
+        "(ShipperID, CompanyName, Phone) "
+        "VALUES (1, 'Changed Shipper', '555-0101')"
+    )
+    run(cursor, "update_dim_shippers.sql", "DimShippers")
+
+    changed = cursor.execute(
+        "SELECT ShipperID_SK_durable, CompanyName, IsDeleted "
+        "FROM dbo.DimShippers WHERE ShipperID_NK = 1"
+    ).fetchone()
+    assert changed.ShipperID_SK_durable == before.ShipperID_SK_durable
+    assert changed.CompanyName == "Changed Shipper"
+    assert changed.IsDeleted == 0
+    assert scalar(
+        cursor, "SELECT COUNT(*) FROM dbo.DimShippers WHERE ShipperID_NK = 1"
+    ) == count_before
+
+    run(cursor, "update_dim_shippers.sql", "DimShippers")
+    assert scalar(
+        cursor, "SELECT COUNT(*) FROM dbo.DimShippers WHERE ShipperID_NK = 1"
+    ) == count_before
+
+    cursor.execute("DELETE FROM dbo.Staging_Raw_Shippers WHERE ShipperID = 1")
+    run(cursor, "update_dim_shippers.sql", "DimShippers")
+    assert scalar(
+        cursor, "SELECT IsDeleted FROM dbo.DimShippers WHERE ShipperID_NK = 1"
+    ) == 1
+
+
+def test_suppliers_scd3_keeps_previous_name_and_tracks_delete(cursor):
+    run(cursor, "update_dim_suppliers.sql", "DimSuppliers")
+    before = cursor.execute(
+        "SELECT SupplierID_SK_durable, CompanyName "
+        "FROM dbo.DimSuppliers WHERE SupplierID_NK = 1"
+    ).fetchone()
+    count_before = scalar(
+        cursor, "SELECT COUNT(*) FROM dbo.DimSuppliers WHERE SupplierID_NK = 1"
+    )
+
+    cursor.execute(
+        "INSERT INTO dbo.Staging_Raw_Suppliers "
+        "(SupplierID, CompanyName) VALUES (1, 'Changed Supplier')"
+    )
+    run(cursor, "update_dim_suppliers.sql", "DimSuppliers")
+
+    changed = cursor.execute(
+        "SELECT SupplierID_SK_durable, CompanyName, CompanyName_Prev1, "
+        "CompanyName_Prev1_ValidTo, IsDeleted "
+        "FROM dbo.DimSuppliers WHERE SupplierID_NK = 1"
+    ).fetchone()
+    assert changed.SupplierID_SK_durable == before.SupplierID_SK_durable
+    assert changed.CompanyName == "Changed Supplier"
+    assert changed.CompanyName_Prev1 == before.CompanyName
+    assert changed.CompanyName_Prev1_ValidTo is not None
+    assert changed.IsDeleted == 0
+    assert scalar(
+        cursor, "SELECT COUNT(*) FROM dbo.DimSuppliers WHERE SupplierID_NK = 1"
+    ) == count_before
+
+    previous_valid_to = changed.CompanyName_Prev1_ValidTo
+    run(cursor, "update_dim_suppliers.sql", "DimSuppliers")
+    assert scalar(
+        cursor,
+        "SELECT CompanyName_Prev1_ValidTo "
+        "FROM dbo.DimSuppliers WHERE SupplierID_NK = 1",
+    ) == previous_valid_to
+
+    cursor.execute("DELETE FROM dbo.Staging_Raw_Suppliers WHERE SupplierID = 1")
+    run(cursor, "update_dim_suppliers.sql", "DimSuppliers")
+    assert scalar(
+        cursor, "SELECT IsDeleted FROM dbo.DimSuppliers WHERE SupplierID_NK = 1"
+    ) == 1
