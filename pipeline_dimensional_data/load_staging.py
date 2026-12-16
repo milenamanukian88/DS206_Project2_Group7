@@ -14,7 +14,7 @@ def main():
 
     connection_string = (
         "DRIVER={ODBC Driver 18 for SQL Server};"
-        "SERVER=127.0.0.1,1433;DATABASE=ORDER_DDS;UID=sa;"
+        "SERVER=localhost,1433;DATABASE=ORDER_DDS;UID=sa;"
         f"PWD={{{password}}};Encrypt=yes;TrustServerCertificate=yes;"
     )
 
